@@ -543,7 +543,7 @@ class board(base):
                 self.error("{} is not exist or not tty\n".format(self.__tty) +
                            "Please select like /dev/ttyUSBx", quit=0)
             else:
-                fuser = self.run("fuser -u {} 2>&1".format(self.__tty))
+                fuser = self.run("fuser -u {} 2> /dev/null".format(self.__tty))
                 if (fuser):
                     m = re.match('.*((.*))', fuser)
                     self.error("{} is using {}\n".format(m.group(1), self.__tty) +
